@@ -1,0 +1,50 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="previewDialog"
+        title="Preview Attachment"
+        contentWidth="90%"
+        contentHeight="90%"
+        stretch="true" 
+        resizable="false"
+        draggable="false">
+        <content>
+            <core:HTML 
+                id="nativePdfPreviewer" 
+                visible="false"
+                style="height: 100%; width: 100%;"
+                content='&lt;iframe id="pdfIframe" width="100%" height="100%" type="application/pdf" style="border: none; min-height: 100vh;"&gt;&lt;/iframe&gt;' />
+                
+            <FlexBox id="imagePreviewBox" visible="false" direction="Column" width="100%" height="100%" backgroundDesign="Translucent">
+                
+                <FlexBox justifyContent="Center" width="100%" class="sapUiTinyMarginTop">
+                    <OverflowToolbar id="imageZoomToolbar" style="Clear" class="sapUiShaddowVariant1" width="auto" styleClass="sapUiHeader-Border">
+                        <Button icon="sap-icon://zoom-in" type="Transparent" tooltip="Zoom In" press="onImageZoomIn"/>
+                        <ToolbarSeparator />
+                        <Button icon="sap-icon://zoom-out" type="Transparent" tooltip="Zoom Out" press="onImageZoomOut"/>
+                        <ToolbarSeparator />
+                        <Button icon="sap-icon://resize" type="Transparent" tooltip="Reset Size" press="onImageZoomReset"/>
+                    </OverflowToolbar>
+                </FlexBox>
+
+                <ScrollContainer
+                    width="100%"
+                    height="100%"
+                    horizontal="true"
+                    vertical="true"
+                    zooming="true"
+                    class="sapUiMarginTop">
+                    <content>
+                        <FlexBox justifyContent="Center" alignItems="Center" width="100%" height="100%">
+                            <Image id="imagePreviewer" width="50%" height="auto" densityAware="false" class="sapUiMediumMarginTopBottom sapMFileUploaderBorder"/>
+                        </FlexBox>
+                    </content>
+                </ScrollContainer>
+            </FlexBox>
+        </content>
+        <endButton>
+            <Button text="Tutup" press="onClosePreviewDialog" type="Emphasized"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

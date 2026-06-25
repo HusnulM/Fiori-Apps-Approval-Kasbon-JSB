@@ -1,0 +1,77 @@
+<edmx:Edmx
+    xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+    xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+    xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZAPPROVAL_KASBON_SRV" xml:lang="en" sap:schema-version="1">
+            <EntityType Name="KasbonHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Uniqid"/>
+                </Key>
+                <Property Name="Parkn" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Parky" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Request Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Doctyp" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Type Kasbon" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Company Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zznik" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="NIK Karyawan" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approver" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Approver" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ebeln" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Purchasing Doc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ebelp" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Empcode" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="NIK Karyawan" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Znama" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Nama Karyawan" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zdept" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Department" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bldat" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Budat" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Posting Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bktxt" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Doc.Header Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Xblnr" Type="Edm.String" Nullable="false" MaxLength="16" sap:unicode="false" sap:label="Reference" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sgtxt" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wrbtr" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="3" sap:unicode="false" sap:unit="Waers" sap:label="Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppliedAmount" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="3" sap:unicode="false" sap:unit="Waers" sap:label="Total Applied Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReturnAmount" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="3" sap:unicode="false" sap:unit="Waers" sap:label="Return Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="Docstat" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Document Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uniqid" Type="Edm.String" Nullable="false" MaxLength="14" sap:unicode="false" sap:label="UNIQID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="toDtl" Relationship="ZAPPROVAL_KASBON_SRV.AssocKasbon" FromRole="FromRole_AssocKasbon" ToRole="ToRole_AssocKasbon"/>
+            </EntityType>
+            <EntityType Name="KasbonDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Uniqid"/>
+                </Key>
+                <Property Name="Parkn" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Parky" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Request Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zeile" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zexpdes" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Expense Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zamount" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="3" sap:unicode="false" sap:unit="Zwaers" sap:label="Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zremark" Type="Edm.String" Nullable="false" MaxLength="80" sap:unicode="false" sap:label="Remark" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zwaers" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="Uniqid" Type="Edm.String" Nullable="false" MaxLength="14" sap:unicode="false" sap:label="UNIQID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="AssocKasbon" sap:content-version="1">
+                <End Type="ZAPPROVAL_KASBON_SRV.KasbonHeader" Multiplicity="1" Role="FromRole_AssocKasbon"/>
+                <End Type="ZAPPROVAL_KASBON_SRV.KasbonDetails" Multiplicity="*" Role="ToRole_AssocKasbon"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_AssocKasbon">
+                        <PropertyRef Name="Uniqid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_AssocKasbon">
+                        <PropertyRef Name="Uniqid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZAPPROVAL_KASBON_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="KasbonHeaderSet" EntityType="ZAPPROVAL_KASBON_SRV.KasbonHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="KasbonDetailsSet" EntityType="ZAPPROVAL_KASBON_SRV.KasbonDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="AssocKasbonSet" Association="ZAPPROVAL_KASBON_SRV.AssocKasbon" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="KasbonHeaderSet" Role="FromRole_AssocKasbon"/>
+                    <End EntitySet="KasbonDetailsSet" Role="ToRole_AssocKasbon"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation
+                xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.SchemaVersion" String="1.0.0"/>
+                <atom:link
+                    xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="./sap/ZAPPROVAL_KASBON_SRV/$metadata"/>
+                    <atom:link
+                        xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="./sap/ZAPPROVAL_KASBON_SRV/$metadata"/>
+                    </Schema>
+                </edmx:DataServices>
+            </edmx:Edmx>

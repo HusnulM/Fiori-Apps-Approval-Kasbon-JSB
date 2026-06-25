@@ -1,0 +1,75 @@
+<mvc:View controllerName="imip.co.id.approvalKasbon.controller.Detail" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.m.semantic">
+	<semantic:DetailPage id="page" navButtonPress="onNavBack" showNavButton="{device>/system/phone}" title="{i18n>detailTitle}"
+		busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}" showFooter="true">
+		<semantic:content>
+			<ObjectHeader id="objectHeader" title="No. Kasbon {Parkn}"
+				number="{ parts:[{path:'Wrbtr'},{path:'Waers'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true, decimals: 0} }"
+				numberUnit="{Waers}">
+				<attributes>
+					<ObjectAttribute text="{Sgtxt}"/>
+				</attributes>
+				<firstStatus>
+					<ObjectStatus text="{Zdept}"/>
+				</firstStatus>
+			</ObjectHeader>
+			<IconTabBar id="iconTabBar" class="sapUiResponsiveContentPadding">
+				<items>
+					<IconTabFilter id="iconTabBarFilter1" icon="sap-icon://hint" text="Detail Kasbon" tooltip="{i18n>detailIconTabBarInfo}">
+						<Table id="lineItemsList" width="auto" items="{toKasbonDetails}" updateFinished="onListUpdateFinished"
+							noDataText="{i18n>detailLineItemTableNoDataText}" busyIndicatorDelay="{detailView>/lineItemTableDelay}" class="sapUiMarginTop">
+							<headerToolbar>
+								<Toolbar id="lineItemsToolbar">
+									<Title id="lineItemsHeader" text="{detailView>/lineItemListTitle}"/>
+								</Toolbar>
+							</headerToolbar>
+							<columns>
+								<Column>
+									<Text text="{i18n>detailLineItemTableIDColumn}"/>
+								</Column>
+								<Column>
+									<Text text="Keterangan"/>
+								</Column>
+								<Column minScreenWidth="Tablet" demandPopin="true" hAlign="End">
+									<Text text="{i18n>detailLineItemTableUnitNumberColumn}"/>
+								</Column>
+							</columns>
+							<items>
+								<ColumnListItem>
+									<cells>
+										<ObjectIdentifier title="{Zexpdes}"/>
+										<ObjectIdentifier title="{Zremark}"/>
+										<ObjectNumber
+											number="{ parts:[{path:'Zamount'},{path:'Zwaers'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true, decimals: 0} }"
+											unit="{Zwaers}"/>
+									</cells>
+								</ColumnListItem>
+							</items>
+						</Table>
+					</IconTabFilter>
+					<IconTabFilter id="iconTabBarFilter2" icon="sap-icon://attachment" text="Attachments" tooltip="{i18n>detailIconTabBarAttachments}">
+						<UploadCollection id="UploadCollection" multiple="false" uploadEnabled="false" uploadButtonInvisible="true" items="{toKasbonAttachmentsSet}"
+						    noDataText="Tidak ada attachment untuk dokumen settlement kasbon ini">
+						    <items>
+						        <UploadCollectionItem documentId="{Uniqid}" fileName="{FileName}" mimeType="{MimeType}"
+						            url="{ path: 'Uniqid', formatter: '.formatter.getAttachmentUrl' }" 
+						            enableEdit="false" 
+						            enableDelete="false" 
+						            visibleEdit="false" 
+						            visibleDelete="false" 
+						            press="onAttachmentPrevPress">
+						        </UploadCollectionItem>
+						    </items>
+						</UploadCollection>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</semantic:content>
+		<semantic:positiveAction>
+			<semantic:PositiveAction id="approveDocument" text="Approve" press="onApprove"/>
+		</semantic:positiveAction>
+		<semantic:negativeAction>
+			<semantic:NegativeAction id="rejectDocument" text="Reject" press="onReject"/>
+		</semantic:negativeAction>
+	</semantic:DetailPage>
+</mvc:View>
